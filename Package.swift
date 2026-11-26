@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "PradoApplovinAdapter",
     platforms: [
-        .iOS(.v12) // or your minimum supported version
+        .iOS(.v14)
     ],
     products: [
         .library(
@@ -13,12 +13,11 @@ let package = Package(
         )
     ],
     dependencies: [
-        // Dependency on core SDK
-        .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", from: "10.1.3"),
-        // Dependency on mediation network SDK
-        .package(url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git", "11.4.4"..<"14.0.0")
-    ],
+            .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", from: "11.0.0"),
+            .package(url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git", "11.4.4"..<"14.0.0")
+        ],
     targets: [
+        
         .target(
             name: "PradoApplovinAdapterTarget",
             dependencies: [
@@ -29,7 +28,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "PradoApplovinAdapter",
-            path: "XCFramework/PradoApplovinAdapter.xcframework"
+            url: "https://github.com/Prado-SDK/prado-ios-frameworks/raw/refs/heads/main/mediation/applovin/3.0.0/PradoApplovinAdapter.zip",
+            checksum: "abae773af20a11703741840d7c82fc30eb785351157dd1f7d48f83f1f075374c"
         )
     ]
 )
